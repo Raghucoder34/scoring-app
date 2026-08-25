@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cricket Scorer</title>
+    <style>
+      :root {
+        color: #15211a;
+        font-family: Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        background: #edf3ee;
+        margin: 0;
+        min-height: 100vh;
+        padding: 32px 16px;
+      }
+
+      main { margin: 0 auto; max-width: 820px; }
+
+      .app-header { margin-bottom: 20px; }
+      h1 { font-size: 30px; margin: 0 0 6px; }
+      .app-header p { color: #526159; margin: 0; }
+
+      .scoreboard {
+        background: #123d27;
+        border-radius: 8px;
+        color: #ffffff;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1fr auto;
+        padding: 24px;
+      }
+
+      .team-score { font-size: 48px; font-weight: 700; line-height: 1; }
+      .score-label { color: #c6dfcd; font-size: 14px; margin-bottom: 8px; }
+      .overs { align-self: end; color: #c6dfcd; font-size: 16px; }
+
+      .current-batter {
+        background: #ffffff;
+        border: 1px solid #cfddd3;
+        border-radius: 8px;
+        margin-top: 16px;
+        padding: 20px;
+      }
+
+      .section-title { font-size: 17px; margin: 0 0 14px; }
+
+      .batter-row { align-items: end; display: grid; gap: 14px; grid-template-columns: 1fr auto; }
+      label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+      input {
+        border: 1px solid #aebdb3;
+        border-radius: 5px;
+        font: inherit;
+        min-height: 42px;
+        padding: 8px 10px;
+        width: 100%;
+      }
+
+      .batter-score { font-size: 20px; font-weight: 700; min-width: 74px; text-align: right; }
+      .batter-score span { color: #526159; display: block; font-size: 12px; font-weight: 400; margin-bottom: 4px; }
+
+      .controls {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 16px;
+      }
+
+      .control-group {
+        background: #ffffff;
+        border: 1px solid #cfddd3;
+        border-radius: 8px;
+        padding: 20px;
+      }
+
+      .button-grid { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+      button {
+        background: #e6eee9;
+        border: 1px solid #b7c7bc;
+        border-radius: 5px;
+        color: #15211a;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        min-height: 44px;
+        padding: 8px;
+      }
+
+      button:hover { background: #d5e5da; }
+      button:focus-visible { outline: 3px solid #e5a423; outline-offset: 2px; }
+      .out-button { background: #b93131; border-color: #992525; color: #ffffff; }
+      .out-button:hover { background: #942323; }
+      .extra-button { font-size: 13px; }
+
+      .summary {
+        background: #ffffff;
+        border: 1px solid #cfddd3;
+        border-radius: 8px;
+        margin-top: 16px;
+        padding: 20px;
+      }
+
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border-bottom: 1px solid #dce6df; padding: 11px 8px; text-align: left; }
+      th { color: #526159; font-size: 13px; }
+      td:last-child, th:last-child { text-align: right; }
+      .empty-row { color: #526159; text-align: center; }
+
+      .footer { align-items: center; display: flex; gap: 14px; justify-content: space-between; margin-top: 16px; }
+      .status { color: #526159; font-size: 13px; margin: 0; }
+      .reset-button { background: #ffffff; }
+
+      @media (max-width: 560px) {
+        body { padding: 20px 12px; }
+        .scoreboard { padding: 20px; }
+        .team-score { font-size: 40px; }
+        .controls { grid-template-columns: 1fr; }
+        .footer { align-items: flex-start; flex-direction: column-reverse; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="app-header">
+        <h1>Cricket Scorer</h1>
+        <p>Score a single innings. Your scorecard stays saved in this browser.</p>
+      </header>
+
+      <section class="scoreboard" aria-label="Team score">
+        <div>
+          <div class="score-label">TOTAL</div>
+          <output class="team-score" data-total-score>0/0</output>
+        </div>
+        <output class="overs" data-overs>0.0 overs</output>
+      </section>
+
+      <section class="current-batter" aria-labelledby="batter-heading">
+        <h2 class="section-title" id="batter-heading">Current batter</h2>
+        <div class="batter-row">
+          <div>
+            <label for="batter-name">Player name</label>
+            <input id="batter-name" data-batter-name type="text" maxlength="40" placeholder="Enter batter name" autocomplete="off" />
+          </div>
+          <output class="batter-score" data-batter-score><span>RUNS</span>0</output>
+        </div>
+      </section>
+
+      <div class="controls">
+        <section class="control-group" aria-labelledby="runs-heading">
+          <h2 class="section-title" id="runs-heading">Runs</h2>
+          <div class="button-grid">
+            <button type="button" data-runs="0">0</button>
+            <button type="button" data-runs="1">1</button>
+            <button type="button" data-runs="2">2</button>
+            <button type="button" data-runs="3">3</button>
+            <button type="button" data-runs="4">4</button>
+            <button type="button" data-runs="6">6</button>
+            <button class="out-button" type="button" data-wicket>OUT</button>
+          </div>
+        </section>
+
+        <section class="control-group" aria-labelledby="extras-heading">
+          <h2 class="section-title" id="extras-heading">Extras</h2>
+          <div class="button-grid">
+            <button class="extra-button" type="button" data-extra="byes">Bye +1</button>
+            <button class="extra-button" type="button" data-extra="wides">Wide +1</button>
+            <button class="extra-button" type="button" data-extra="legByes">Leg bye +1</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="summary" aria-labelledby="wickets-heading">
+        <h2 class="section-title" id="wickets-heading">Wickets fallen</h2>
+        <table>
+          <thead><tr><th>Player</th><th>Runs</th></tr></thead>
+          <tbody data-dismissed-list><tr><td class="empty-row" colspan="2">No wickets have fallen.</td></tr></tbody>
+        </table>
+      </section>
+
+      <footer class="footer">
+        <p class="status" data-status aria-live="polite">Scorecard saved automatically.</p>
+        <button class="reset-button" type="button" data-reset>Reset innings</button>
+      </footer>
+    </main>
+    <script src="counter.js"></script>
+  </body>
+</html>
